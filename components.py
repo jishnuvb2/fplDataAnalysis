@@ -373,7 +373,7 @@ def render_home_page():
         st.write("Top 10 attacking players for the next 5 gameweeks")
         st.dataframe(
             player_df.sort_values(by="5gw_attack_score", ascending=False).head(10),
-            column_order=['web_name','5gw_attack_score', 'fdr_sum_next_5', 'expected_goal_involvements_per_90', 'selected_by_percent', 'now_cost'],
+            column_order=['web_name','5gw_attack_score', 'Next 5 Def', 'expected_goal_involvements_per_90', 'selected_by_percent', 'now_cost'],
             hide_index=True
         )
 
@@ -395,7 +395,7 @@ def render_home_page():
         st.write("Top 10 defenders for the next 5 gameweeks")
         st.dataframe(
             player_df[player_df['element_type'] == 'DEF'].sort_values(by="5gw_defense_score", ascending=False).head(10),
-            column_order= ['web_name', '5gw_defense_score', 'fdr_sum_next_5', 'defensive_contribution', 'selected_by_percent', 'now_cost'],
+            column_order= ['web_name', '5gw_defense_score', 'Next 5 Att', 'defensive_contribution', 'selected_by_percent', 'now_cost'],
             hide_index=True
         )
     
