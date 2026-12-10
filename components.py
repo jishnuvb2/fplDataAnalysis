@@ -145,7 +145,7 @@ def render_1v1_compare():
 
 #****************************Charts Page*********************************************
 
-def draw_chart(df, x_axis, y_axis, color, hover_fields):
+def draw_chart(df, x_axis, y_axis, hover_fields):
     fig = px.scatter(
         df,
         x=x_axis,
