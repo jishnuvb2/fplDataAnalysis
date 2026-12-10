@@ -129,16 +129,6 @@ def render_1v1_compare():
         fig = returnPizzaContainer(player_df, player1_df, player2_df, metric)
         st.pyplot(fig)
 
-        st.write(
-            f"Next 5 fixtures for {player1} are "
-            f"{player1_df['F1']}, {player1_df['F2']}, {player1_df['F3']}, {player1_df['F4']}, {player1_df['F5']}"
-        )
-
-        st.write(
-            f"Next 5 fixtures for {player2} are "
-            f"{player2_df['F1']}, {player2_df['F2']}, {player2_df['F3']}, {player2_df['F4']}, {player2_df['F5']}"
-        )
-
 
 #****************************Charts Page*********************************************
 
