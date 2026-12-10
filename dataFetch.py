@@ -119,7 +119,8 @@ def fetch_understat():
 def get_manual_data():
     att = pd.read_csv('gs_attack.csv')
     defence = pd.read_csv('gs_defence.csv')
-    team_total = pd.merge(att, defence, on=['Short Name', 'Team'], how='inner')
+    fdr = pd.read_csv('gs_fdr.csv')
+    team_total = pd.merge(att, defence, on=['Short Name', 'Team'], how='inner').merge(fdr[['Short Name', 'Next 5 Att', 'Next 5 Def']], on="Short Name", how="inner")
     return team_total
     
 
@@ -237,7 +238,7 @@ def clean_data():
     
     # bring in the next 5 fixtures FDR Rating.
     player_df = player_df.merge(
-        team_df[["short_name", "F1", "F2", "F3", "F4", "F5", "fdr_sum_next_5"]],
+        team_df[["short_name", "F1", "F2", "F3", "F4", "F5", "fdr_sum_next_5", "Next 5 Att", "Next 5 Def"]],
         left_on = "team",
         right_on = "short_name",
         how="left"

@@ -7,12 +7,12 @@ metrics_definition = {
                 "bps", "now_cost"],
     
     'Attack' : ["selected_by_percent", "points_per_game", "goal_involvements",
-                "expected_goal_involvements","now_cost", "5gw_attack_score", "threat", "creativity",
+                "expected_goal_involvements","now_cost", "5gw_attack_score", "threat", "creativity", "Next 5 Def"
                 ],
     
     'Defence' : ["selected_by_percent", "points_per_game",
                 "expected_goal_involvements", "clean_sheets", "5gw_defense_score", "defensive_contribution",
-                "bps", "now_cost", "5gw_attack_score", "base_defensive_power"],
+                "bps", "now_cost", "5gw_attack_score", "base_defensive_power", "Next 5 Att"],
     
     'Captaincy' : ["form", "expected_goal_involvements", "opp_1_att_score", "threat", "creativity", "bps"]
 }
