@@ -260,7 +260,7 @@ def render_team_analysis():
     player_df = st.session_state.player_df
     default_cols = [
         'short_name', 'position', 'F1', 'F2','F3','F4','F5',
-        'fdr_sum_next_5', 'Attack Score', 'Defensive Score',  'PBSh', 'XG/Game', 'G-XG',  'XGC/Game', 'GC-XGC'
+        'fdr_sum_next_5', 'Attack Score', 'Defensive Score',  'PBSh', 'XG/Game', 'G-XG',  'XGC/Game', 'GC-XGC', 'Next 5 Def', 'Next 5 Att'
         ]
     st.dataframe(
         team_df,
