@@ -116,9 +116,16 @@ def fetch_understat():
     return team_aggregates
 
 
+def get_manual_data():
+    att = pd.read_csv('gs_attack.csv')
+    defence = pd.read_csv('gs_defence.csv')
+    team_total = pd.merge(att, defence, on=['Short Name', 'Team'], how='inner')
+    return team_total
+    
+
 # function to fetch team data from FPL website
 def fetch_team_data():
-    understat_team_data = fetch_understat()
+    manual_team = get_manual_data()
     url = "https://fantasy.premierleague.com/api/bootstrap-static/"
     res = requests.get(url).json()
     df = pd.DataFrame(res['teams'])
@@ -166,7 +173,7 @@ def fetch_team_data():
     team_df.loc[:, 'fdr_sum_next_5'] = team_df['id'].map(lambda tid: sum(fix[1] for fix in team_next_5[tid][:5]))
 
     # merge with understat data based on short name
-    merged_team_df = pd.merge(team_df, understat_team_data, on="short_name", how= "inner")
+    merged_team_df = pd.merge(team_df, manual_team, left_on="short_name", right_on='Short Name', how= "inner").drop(columns=["Short Name"])
 
     return merged_team_df
 
@@ -204,6 +211,9 @@ def fetch_player_data():
         'expected_goals', 'expected_assists', 'influence', 'creativity', 'threat','expected_goals_conceded',
         'expected_goal_involvements'
     ]
+
+    # comment out this line if I want the full player dataset. 
+    player_df = player_df[player_df['minutes'] >= (player_df['minutes'].max()/4)]
 
     for col in cols_to_convert:
         if col in player_df.columns:
@@ -260,13 +270,13 @@ def clean_data():
     player_df['attacking_index'] = 0.35 * player_df['xgM'] + 0.25 * (player_df['xaM'] + player_df['threatM']) + 0.15 * player_df['creativityM']
     player_df.drop(columns=['xaM', 'xgM', 'threatM', 'creativityM'], inplace=True)
 
-    avg_team_xg_conceded = team_df['xG_Conceded'].mean()
-    avg_team_deep_passes = team_df['Deep_Passes_Allowed'].mean()
-    team_df['xg_conceded_mult'] = team_df['xG_Conceded'] / avg_team_xg_conceded
-    team_df['deep_pass_mult'] = team_df['Deep_Passes_Allowed'] / avg_team_deep_passes
-    team_df['defensive_multiplier'] = ((0.70 * team_df['xg_conceded_mult']) + (0.30 * team_df['deep_pass_mult'])).round(3)
-    team_df.drop(columns=['xg_conceded_mult', 'deep_pass_mult'], inplace=True)
-    def_lookup = dict(zip(team_df['short_name'], team_df['defensive_multiplier']))
+    # avg_team_xg_conceded = team_df['xG_Conceded'].mean()
+    # avg_team_deep_passes = team_df['Deep_Passes_Allowed'].mean()
+    # team_df['xg_conceded_mult'] = team_df['xG_Conceded'] / avg_team_xg_conceded
+    # team_df['deep_pass_mult'] = team_df['Deep_Passes_Allowed'] / avg_team_deep_passes
+    #team_df['defensive_multiplier'] = ((0.70 * team_df['xg_conceded_mult']) + (0.30 * team_df['deep_pass_mult'])).round(3)
+    #team_df.drop(columns=['xg_conceded_mult', 'deep_pass_mult'], inplace=True)
+    def_lookup = dict(zip(team_df['short_name'], team_df['Defensive Score']))
 
     # similar stuff for defenders
     league_avg_def_contrib = outfield_df['defensive_contribution'].mean()
@@ -278,13 +288,14 @@ def clean_data():
     player_df['base_defensive_power'] = player_df['defensive_index'] / player_df['own_team_leakiness'].replace(0, 0.01)
     player_df.drop(columns=['def_contribM', 'influenceM'], inplace=True)  
 
-    avg_team_xg_created = team_df['xG_Created'].mean()
-    avg_team_deep_completed = team_df['Deep_Passes_Completed'].mean()
-    team_df['xg_created_mult'] = team_df['xG_Created'] / avg_team_xg_created
-    team_df['deep_comp_mult'] = team_df['Deep_Passes_Completed'] / avg_team_deep_completed
-    team_df['offensive_multiplier'] = ((0.70 * team_df['xg_created_mult']) + (0.30 * team_df['deep_comp_mult'])).round(3)
-    team_df.drop(columns=['xg_created_mult', 'deep_comp_mult'], inplace=True)
-    attack_lookup = dict(zip(team_df['short_name'], team_df['offensive_multiplier']))
+    # avg_team_xg_created = team_df['xG_Created'].mean()
+    # avg_team_deep_completed = team_df['Deep_Passes_Completed'].mean()
+    # team_df['xg_created_mult'] = team_df['xG_Created'] / avg_team_xg_created
+    # team_df['deep_comp_mult'] = team_df['Deep_Passes_Completed'] / avg_team_deep_completed
+    # team_df['offensive_multiplier'] = ((0.70 * team_df['xg_created_mult']) + (0.30 * team_df['deep_comp_mult'])).round(3)
+    # team_df.drop(columns=['xg_created_mult', 'deep_comp_mult'], inplace=True)
+    attack_lookup = dict(zip(team_df['short_name'], team_df['Attack Score']))
+    player_df['own_team_attack'] = player_df['team'].map(attack_lookup).fillna(1.0)
 
     if 'F1' in player_df.columns:
         player_df["opp1"] = player_df["F1"].str.extract(r"^([A-Z]+)")
@@ -307,7 +318,7 @@ def clean_data():
             opp_multiplier = player_df[col].map(def_lookup).fillna(1.0)
             
             # 2. Multiply the player's intrinsic index by the opponent's leakiness
-            player_df[f'opp_{i}_att_score'] = player_df['attacking_index'] * opp_multiplier
+            player_df[f'opp_{i}_att_score'] = player_df['attacking_index'] * opp_multiplier * player_df['own_team_attack']
 
             opp_att_multiplier = player_df[col].map(attack_lookup).fillna(1.0)
             player_df[f'opp_{i}_def_score'] = player_df['base_defensive_power'] / opp_att_multiplier.replace(0, 0.01)
