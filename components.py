@@ -280,8 +280,8 @@ def render_team_analysis():
         red_mask = col.rank(ascending=not reverse, method="min") <= 6
 
         return [
-            "background-color: #d4edda; color: #155724;" if g
-            else "background-color: #f8d7da; color: #721c24;" if r
+            "background-color: #b7f5d0; color: #0a3622;" if g
+            else "background-color: #ffb3c1; color: #590d22;" if r
             else ""
             for g, r in zip(green_mask, red_mask)
         ]
