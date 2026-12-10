@@ -150,7 +150,7 @@ def draw_chart(df, x_axis, y_axis, color, hover_fields):
         df,
         x=x_axis,
         y=y_axis,
-        color=color,
+        color="team",
         hover_name= "web_name",
         hover_data= hover_fields,
         title= f"{x_axis} vs {y_axis}",
@@ -223,21 +223,12 @@ def render_charts(mode='advanced'):
                 index=None 
             )
 
-            color = st.selectbox(
-                "Color By",
-                options= player_df.columns.to_list(),
-                index=None,
-                placeholder= "Segregate the output by this column"
-            )
-
         with col2_2:
             y_axis = st.selectbox(
                 "Choose your Y Axis",
                 options = player_df.columns.to_list(),
                 index=None 
             )
-
-            
 
             hover_fields = st.multiselect(
                 "Chose data to appear on hover",
@@ -246,10 +237,10 @@ def render_charts(mode='advanced'):
                 wrap=True
             )
 
-        axis_selected = x_axis is not None and y_axis is not None and color is not None and hover_fields is not None
+        axis_selected = x_axis is not None and y_axis is not None and hover_fields is not None
         
     if st.button("Generate Chart", disabled=not axis_selected or not filters_selected):
-        fig = draw_chart(filtered_players, x_axis, y_axis, color, hover_fields)
+        fig = draw_chart(filtered_players, x_axis, y_axis, hover_fields)
         st.plotly_chart(fig, use_container_width=True)
 
 # ******************Team Analysis******************
@@ -372,17 +363,17 @@ def render_home_page():
             column_order=['web_name', 'transfers_in_event', 'selected_by_percent'],
             hide_index=True
         )
-        st.write("Top 7 attacking players for this gameweek")
+        st.write("Top 10 attacking players for this gameweek")
         st.dataframe(
-            player_df.sort_values(by="opp_1_att_score", ascending=False).head(7),
+            player_df.sort_values(by="opp_1_att_score", ascending=False).head(10),
             column_order=['web_name','opp_1_att_score', 'F1', 'expected_goal_involvements_per_90'],
             hide_index=True
         )
 
-        # top 7 attackers for the next 5 gameweeks
-        st.write("Top 7 attacking players for the next 5 gameweeks")
+        # top 10 attackers for the next 5 gameweeks
+        st.write("Top 10 attacking players for the next 5 gameweeks")
         st.dataframe(
-            player_df.sort_values(by="5gw_attack_score", ascending=False).head(7),
+            player_df.sort_values(by="5gw_attack_score", ascending=False).head(10),
             column_order=['web_name','5gw_attack_score', 'fdr_sum_next_5', 'expected_goal_involvements_per_90', 'selected_by_percent', 'now_cost'],
             hide_index=True
         )
@@ -395,16 +386,16 @@ def render_home_page():
             column_order=['web_name', 'transfers_out_event', 'selected_by_percent'],
             hide_index=True
         )
-        st.write("Top 7 defenders for this gameweek")
+        st.write("Top 10 defenders for this gameweek")
         st.dataframe(
-            player_df[player_df['element_type'] == 'DEF'].sort_values(by="opp_1_def_score", ascending=False).head(7),
+            player_df[player_df['element_type'] == 'DEF'].sort_values(by="opp_1_def_score", ascending=False).head(10),
             column_order= ['web_name', 'opp_1_def_score', 'F1', 'defensive_contribution'],
             hide_index=True
         )
 
-        st.write("Top 7 defenders for the next 5 gameweeks")
+        st.write("Top 10 defenders for the next 5 gameweeks")
         st.dataframe(
-            player_df[player_df['element_type'] == 'DEF'].sort_values(by="5gw_defense_score", ascending=False).head(7),
+            player_df[player_df['element_type'] == 'DEF'].sort_values(by="5gw_defense_score", ascending=False).head(10),
             column_order= ['web_name', '5gw_defense_score', 'fdr_sum_next_5', 'defensive_contribution', 'selected_by_percent', 'now_cost'],
             hide_index=True
         )

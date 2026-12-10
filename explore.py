@@ -31,11 +31,11 @@ if st.sidebar.button("1v1 Compare", use_container_width=True):
 if st.sidebar.button("My Players", use_container_width=True):
     st.session_state.current_page = "My Players"
 
-if st.sidebar.button("Basic Charts", use_container_width=True):
-    st.session_state.current_page = "Basic Charts"
+# if st.sidebar.button("Basic Charts", use_container_width=True):
+#     st.session_state.current_page = "Basic Charts"
 
-if st.sidebar.button("Basic Teams", use_container_width=True):
-    st.session_state.current_page = "Basic Teams"
+# if st.sidebar.button("Basic Teams", use_container_width=True):
+#     st.session_state.current_page = "Basic Teams"
     
 
 page = st.session_state.current_page
@@ -70,10 +70,10 @@ elif page == "My Players":
     st.title("My Players")
     render_my_players()
 
-elif page == "Basic Charts":
-    st.title("Pure FPL Data Viz")
-    render_charts(mode='basic')
+# elif page == "Basic Charts":
+#     st.title("Pure FPL Data Viz")
+#     render_charts(mode='basic')
 
-elif page == "Basic Teams":
-    st.title("Simple Team FDR")
-    render_basic_teams()
+# elif page == "Basic Teams":
+#     st.title("Simple Team FDR")
+#     render_basic_teams()
