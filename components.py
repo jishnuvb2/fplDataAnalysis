@@ -222,19 +222,18 @@ def render_charts(mode='advanced'):
                 options = player_df.columns.to_list(),
                 index=None 
             )
+            hover_fields = st.multiselect(
+                "Chose data to appear on hover",
+                options=player_df.columns.to_list(),
+                default=["now_cost", "selected_by_percent"],
+                wrap=True
+            )
 
         with col2_2:
             y_axis = st.selectbox(
                 "Choose your Y Axis",
                 options = player_df.columns.to_list(),
                 index=None 
-            )
-
-            hover_fields = st.multiselect(
-                "Chose data to appear on hover",
-                options=player_df.columns.to_list(),
-                default=["now_cost", "selected_by_percent"],
-                wrap=True
             )
 
         axis_selected = x_axis is not None and y_axis is not None and hover_fields is not None
