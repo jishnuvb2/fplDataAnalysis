@@ -225,7 +225,7 @@ def render_charts(mode='advanced'):
             hover_fields = st.multiselect(
                 "Chose data to appear on hover",
                 options=player_df.columns.to_list(),
-                default=["now_cost", "selected_by_percent"],
+                default=["now_cost", "selected_by_percent", "expected_goal_involvements_per_90", "attacking_index", "own_team_attack"],
                 wrap=True
             )
 
