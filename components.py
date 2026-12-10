@@ -266,10 +266,10 @@ def render_team_analysis():
     ]
 
     # 1. Higher value = Green (top 6), Lower value = Red (bottom 6)
-    higher_is_better = ['Attack Score', 'PBSh', 'XG/Game', 'GC-XGC', 'Next 5 Att']
+    higher_is_better = ['Attack Score', 'PBSh', 'XG/Game', 'GC-XGC', 'Next 5 Def']
 
     # 2. Lower value = Green (best 6), Higher value = Red (worst 6)
-    lower_is_better = ['fdr_sum_next_5', 'Defensive Score', 'XGC/Game', 'G-XG', 'Next 5 Def']
+    lower_is_better = ['fdr_sum_next_5', 'Defensive Score', 'XGC/Game', 'G-XG', 'Next 5 Att']
     two_dec_cols = [
     'Attack Score', 'Defensive Score', 'XG/Game', 'G-XG', 
     'XGC/Game', 'GC-XGC', 'Next 5 Def', 'Next 5 Att', 'PBSh'
@@ -280,8 +280,8 @@ def render_team_analysis():
         red_mask = col.rank(ascending=not reverse, method="min") <= 6
 
         return [
-            "background-color: #1f7a4c; color: white;" if g
-            else "background-color: #a82835; color: white;" if r
+            "background-color: #d4edda; color: #155724;" if g
+            else "background-color: #f8d7da; color: #721c24;" if r
             else ""
             for g, r in zip(green_mask, red_mask)
         ]
