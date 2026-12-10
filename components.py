@@ -243,14 +243,11 @@ def render_charts(mode='advanced'):
 def render_team_analysis():
     # show the team_df in a dataframe
 
-    st.write("Offensive Multiplier - average is 1. Better than average > 1, worse <1.")
-    st.write("Defensive Multiplier - average is 1. Better than average  < 1, leaky defences have higher scores")
-
     team_df = st.session_state.team_df
     player_df = st.session_state.player_df
     default_cols = [
         'short_name', 'position', 'F1', 'F2','F3','F4','F5',
-        'fdr_sum_next_5', 'xg/90', 'xgA/90', 'defensive_multiplier','offensive_multiplier'  
+        'fdr_sum_next_5', 'Attack Score', 'Defensive Score',  'PBSh', 'XG/Game', 'G-XG',  'XGC/Game', 'G-XGC'
         ]
     st.dataframe(
         team_df,

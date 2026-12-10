@@ -265,10 +265,10 @@ def clean_data():
     player_df['xgM'] = player_df['expected_goals']/league_avg_xg
     player_df['xaM'] = player_df['expected_assists']/league_avg_xa
     player_df['threatM'] = player_df['threat']/league_avg_threat
-    player_df['creativityM'] = player_df['creativity']/league_avg_creativity
+    #player_df['creativityM'] = player_df['creativity']/league_avg_creativity
 
-    player_df['attacking_index'] = 0.35 * player_df['xgM'] + 0.25 * (player_df['xaM'] + player_df['threatM']) + 0.15 * player_df['creativityM']
-    player_df.drop(columns=['xaM', 'xgM', 'threatM', 'creativityM'], inplace=True)
+    player_df['attacking_index'] = 0.45 * player_df['xgM'] + 0.30 * (player_df['xaM']) + 0.25 * player_df['threatM']
+    player_df.drop(columns=['xaM', 'xgM', 'threatM'], inplace=True)
 
     # avg_team_xg_conceded = team_df['xG_Conceded'].mean()
     # avg_team_deep_passes = team_df['Deep_Passes_Allowed'].mean()
@@ -321,7 +321,7 @@ def clean_data():
             player_df[f'opp_{i}_att_score'] = player_df['attacking_index'] * opp_multiplier * player_df['own_team_attack']
 
             opp_att_multiplier = player_df[col].map(attack_lookup).fillna(1.0)
-            player_df[f'opp_{i}_def_score'] = player_df['base_defensive_power'] / opp_att_multiplier.replace(0, 0.01)
+            player_df[f'opp_{i}_def_score'] = 100* (player_df['base_defensive_power'] / opp_att_multiplier.replace(0, 0.01))
 
 
     score_cols = [f'opp_{i}_att_score' for i in range(1, 6)]
