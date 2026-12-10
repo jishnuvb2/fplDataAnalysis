@@ -270,7 +270,11 @@ def render_team_analysis():
 
     # 2. Lower value = Green (best 6), Higher value = Red (worst 6)
     lower_is_better = ['fdr_sum_next_5', 'Defensive Score', 'XGC/Game', 'GC-XGC', 'Next 5 Def']
-
+    two_dec_cols = [
+    'Attack Score', 'Defensive Score', 'XG/Game', 'G-XG', 
+    'XGC/Game', 'GC-XGC', 'Next 5 Def', 'Next 5 Att', 'PBSh'
+    ]
+    int_cols = ['fdr_sum_next_5']
     def style_top_bottom_6(col: pd.Series, reverse: bool = False):
         green_mask = col.rank(ascending=reverse, method="min") <= 6
         red_mask = col.rank(ascending=not reverse, method="min") <= 6
@@ -286,6 +290,8 @@ def render_team_analysis():
         team_df.style
         .apply(style_top_bottom_6, subset=higher_is_better, reverse=False, axis=0)
         .apply(style_top_bottom_6, subset=lower_is_better, reverse=True, axis=0)
+        .format("{:.2f}", subset=two_dec_cols, na_rep="-")
+        .format("{:.0f}", subset=int_cols, na_rep="-")
     )
 
     st.dataframe(
