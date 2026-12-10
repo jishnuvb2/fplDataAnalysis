@@ -256,7 +256,10 @@ def render_charts(mode='advanced'):
 def render_team_analysis():
     # show the team_df in a dataframe
 
-    team_df = st.session_state.team_df
+    team_df = st.session_state.team_df.sort_values(
+        by="position", 
+        ascending=True
+    )
     player_df = st.session_state.player_df
 
     default_cols = [
