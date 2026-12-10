@@ -258,15 +258,40 @@ def render_team_analysis():
 
     team_df = st.session_state.team_df
     player_df = st.session_state.player_df
+
     default_cols = [
-        'short_name', 'position', 'F1', 'F2','F3','F4','F5',
-        'fdr_sum_next_5', 'Attack Score', 'Defensive Score',  'PBSh', 'XG/Game', 'G-XG',  'XGC/Game', 'GC-XGC', 'Next 5 Def', 'Next 5 Att'
+        'short_name', 'position', 'F1', 'F2', 'F3', 'F4', 'F5',
+        'fdr_sum_next_5', 'Attack Score', 'Defensive Score', 'PBSh',
+        'XG/Game', 'G-XG', 'XGC/Game', 'GC-XGC', 'Next 5 Def', 'Next 5 Att'
+    ]
+
+    # 1. Higher value = Green (top 6), Lower value = Red (bottom 6)
+    higher_is_better = ['Attack Score', 'PBSh', 'XG/Game', 'G-XG', 'Next 5 Att']
+
+    # 2. Lower value = Green (best 6), Higher value = Red (worst 6)
+    lower_is_better = ['fdr_sum_next_5', 'Defensive Score', 'XGC/Game', 'GC-XGC', 'Next 5 Def']
+
+    def style_top_bottom_6(col: pd.Series, reverse: bool = False):
+        green_mask = col.rank(ascending=reverse, method="min") <= 6
+        red_mask = col.rank(ascending=not reverse, method="min") <= 6
+
+        return [
+            "background-color: #1f7a4c; color: white;" if g
+            else "background-color: #a82835; color: white;" if r
+            else ""
+            for g, r in zip(green_mask, red_mask)
         ]
+
+    styled_team_df = (
+        team_df.style
+        .apply(style_top_bottom_6, subset=higher_is_better, reverse=False, axis=0)
+        .apply(style_top_bottom_6, subset=lower_is_better, reverse=True, axis=0)
+    )
+
     st.dataframe(
-        team_df,
+        styled_team_df,
         column_order=default_cols,
         height=738,
-
         hide_index=True
     )
 
