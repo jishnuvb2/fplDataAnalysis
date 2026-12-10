@@ -266,10 +266,10 @@ def render_team_analysis():
     ]
 
     # 1. Higher value = Green (top 6), Lower value = Red (bottom 6)
-    higher_is_better = ['Attack Score', 'PBSh', 'XG/Game', 'G-XG', 'Next 5 Att']
+    higher_is_better = ['Attack Score', 'PBSh', 'XG/Game', 'GC-XGC', 'Next 5 Att']
 
     # 2. Lower value = Green (best 6), Higher value = Red (worst 6)
-    lower_is_better = ['fdr_sum_next_5', 'Defensive Score', 'XGC/Game', 'GC-XGC', 'Next 5 Def']
+    lower_is_better = ['fdr_sum_next_5', 'Defensive Score', 'XGC/Game', 'G-XG', 'Next 5 Def']
     two_dec_cols = [
     'Attack Score', 'Defensive Score', 'XG/Game', 'G-XG', 
     'XGC/Game', 'GC-XGC', 'Next 5 Def', 'Next 5 Att', 'PBSh'
