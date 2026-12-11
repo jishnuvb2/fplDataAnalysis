@@ -4,6 +4,11 @@ on:
   schedule:
     # This tells GitHub to run your script every single day at 4:00 AM UTC
     - cron: '0 4 * * *'
+  push:
+    branches:
+      - main # Change to 'master' if your repo uses master instead of main
+    paths:
+      - 'gs_fdr.csv'
   workflow_dispatch: # This adds a manual "Run now" button on GitHub for testing
 
 jobs:
